@@ -214,4 +214,4 @@ Ana devrede `16×6` RAM, `8×1` MUX ortak veri yolu, beş saklayıcı (`PC`, `AR
 | `ALU.png` | Aritmetik mantık birimi (`ALU`) şeması ekran görüntüsü |
 | `README.md` | Proje mimari dokümantasyonu ve uygulama senaryosu yürütme rehberi |
 
-**Ödev Sunum ve Proje Raporu:**
+**Ödev Sunum ve Proje Raporu:** [Proje Raporu (PDF)](./6bit_Bilgisayar_Sunum_Raporu.pdf)
