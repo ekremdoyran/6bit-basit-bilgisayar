@@ -24,7 +24,13 @@
 | **`IR`** (*Instruction Register*) | 6 bit | Bellekten okunan komutu tutar; üst 2 biti (`IR[5:4]`) `IR_OP` olarak kontrol birimine gider. |
 | **`DR`** (*Data Register*) | 6 bit | Bellekten okunan işleneni (*operand*) geçici olarak tutar ve `ALU` girişini besler. |
 | **`AC`** (*Accumulator*) | 6 bit | Aritmetik ve veri transfer işlemlerinin ana işlemci saklayıcısıdır; yalnızca `ALU` çıkışından yüklenir. |
-| **`SC`** (*Sequence Counter*) | 3 bit | `Control_Unit` içinde yer alır; her saat darbesinde artarak `T0`–`T4` zamanlama adımlarını üretir, komut sonunda `CLR_SC` ile sıfırlanır. |
+| **`SC`** (*Sequence Counter*) * | 3 bit | `Control_Unit` içinde yer alır; her saat darbesinde artarak `T0`–`T4` zamanlama adımlarını üretir, komut sonunda `CLR_SC` ile sıfırlanır. |
+
+*: `SC`, ödev metninde listelenen 5 kullanıcı saklayıcısının (`PC`, `AR`, `IR`, `DR`, `AC`) dışında, **`Control_Unit` içinde çalışan 3 bitlik bir yardımcı zamanlama sayacıdır**.
+
+* **Görevi:** Komut döngüsünün hangi adımında olunduğunu sayarak `3×8 Decoder` üzerinden `T0`–`T4` zamanlama sinyallerini üretir.
+* **Nasıl çalışır:** Her saat (`CLK`) darbesinde 1 artar (`000 → 001 → 010 → ...`). `T0`–`T2` adımlarında komut getirme ve çözme (Fetch & Decode) işlemleri ortak yapılır.
+* **Sıfırlanma (`CLR_SC`):** Her komut kendi yürütme adımını bitirdiğinde (`CLR` ve `STORE` için `T3`, `LOAD` ve `ADD` için `T4`) `CLR_SC` sinyali aktif olur ve bir sonraki saat darbesinde `SC ← 0` yapılarak döngü yeniden `T0`'dan başlatılır.
 
 ---
 
